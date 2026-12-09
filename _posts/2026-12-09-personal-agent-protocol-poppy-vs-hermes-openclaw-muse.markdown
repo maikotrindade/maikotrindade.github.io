@@ -7,10 +7,13 @@ published: true
 categories: [ai-agents, protocols]
 tags: [Personal Agent Protocol, Poppy, AI Agents, OAuth, Hermes Agent, OpenClaw, Meta Muse, MCP]
 description: "Poppy is an open protocol for how personal AI agents access company accounts. How it works, a hotel example, and where Hermes, OpenClaw and Muse fit."
-keywords: "Personal Agent Protocol, Poppy protocol, personal AI agent, agent authentication, Hermes Agent, OpenClaw, Meta Muse, agent OAuth, poppy.json"
+keywords: "Personal Agent Protocol, Poppy protocol, personal AI agent, Hermes Agent vs OpenClaw vs Muse, agent authentication, Meta Muse, poppy.json"
+image: /public/img/personal-agent-protocol-poppy.png
 ---
 
 A personal AI agent can write your emails and run your calendar, but it hits a wall at the front door of a company's website. Today the hotel either blocks your agent or lets it sign in as you, with every power you have. The Personal Agent Protocol, nicknamed Poppy, proposes the levels in between. This post covers what it is, walks through one short example, and compares it with Hermes Agent, OpenClaw and Meta's Muse. Those three solve a different half of the problem, which turns out to be the interesting part.
+
+<img src="https://maikotrindade.com/public/img/personal-agent-protocol-poppy.png" width="720" height="378" alt="Diagram of the Personal Agent Protocol: you send your AI agent to a company, the agent reads the company's poppy.json file, and the company offers limited access levels such as search, see bookings, and book with your approval"/>
 
 ## What is the Personal Agent Protocol?
 
@@ -22,12 +25,12 @@ I should be upfront about two things. I've read the introduction and the first p
 
 ## How Poppy works
 
-The pieces are small and mostly borrowed from standards you already know.
+The pieces are small, and most of them are standards you already know.
 
-- **Discovery.** A company serves a `poppy.json` file at `/.well-known/poppy.json`. It lists the organization, auth scopes, a company agent, the website, tasks, APIs (OpenAPI or MCP) and extensions. Sign-in servers are found through standard OAuth metadata (RFC 9728 and RFC 8414).
-- **Account access.** Standard OAuth 2.0 with PKCE. The preferred route is Direct Sign-In, with Device Sign-In as the alternative. Refresh and revocation work the way they do today.
-- **Sessions.** Every request carries a signed `Poppy-Session` JWT with a session ID and a per-company user ID, plus a required `Poppy-Version` header. Signed-out requests don't need an OAuth server at all.
-- **Extensions.** Named with a domain prefix. The 1.0 set includes Operations (the user approves the exact terms of an action), Links, Disclosures and UCP for checkout.
+- **Discovery.** A company posts a file at `/.well-known/poppy.json`. It says what agents can do there: the company's access levels, APIs, website, tasks, and an optional company agent to talk to.
+- **Sign-in.** It uses OAuth, the same mechanism behind most "sign in with" buttons, so refresh and revocation work the way you'd expect. Browsing without signing in needs no login server at all.
+- **Sessions.** Each request carries a signed session token (a JWT) and a version header, so the company knows which agent is calling and which protocol version it speaks.
+- **Extensions.** Optional add-ons. The one that matters most is Operations, where you approve the exact terms of an action. Others cover links, disclosures and checkout.
 
 ## A short example: booking a hotel room
 
@@ -54,28 +57,30 @@ curl https://hotel.example/api/rooms \
 
 The discovery file declares `"protocol_version": "1.0"`. The hotel domain and endpoint above are made up for illustration, so check the <a href="https://personalagentprotocol.org/docs/1.0/spec" target="_blank" rel="noopener noreferrer" title="Personal Agent Protocol 1.0 specification">1.0 spec</a> for the real field layout. The point is level 3. The agent can prepare a booking, but you see the exact terms before anything is charged, which is what the Operations extension is for.
 
-## Poppy vs Hermes, OpenClaw and Muse
+## Hermes Agent vs OpenClaw vs Muse vs Poppy: what's the difference?
 
-Here's the part that surprised me when I lined these up. Poppy isn't a competitor to the other three. It sits on the company's side of the door. Hermes, OpenClaw and Muse are agents that stand on the user's side. They'd be the ones knocking.
+People mix these four up, and it's easy to see why. They all show up in the same "personal AI agent" conversation, and the pitches sound alike. But they're different kinds of thing. Hermes Agent, OpenClaw and Muse are agents: apps that do tasks for you. Poppy isn't an agent. It's the rulebook that tells an agent how to deal with a company.
 
-| Project | Layer | Who runs it | Maker | License |
+An agent is the assistant you send to the hotel. Poppy is the hotel's front-desk policy for assistants. You can use any of the three agents today without Poppy. Poppy starts to matter when companies publish a `poppy.json` for those agents to read.
+
+| Project | What it is | Who runs it | Maker | License |
 | --- | --- | --- | --- | --- |
-| Poppy | Protocol, company-side contract | The company publishes it, agents consume it | Authors not named on the site | Apache 2.0 (spec and docs) |
-| <a href="https://hermes-agent.nousresearch.com/" target="_blank" rel="noopener noreferrer" title="Hermes Agent by Nous Research">Hermes Agent</a> | Personal agent | You, on your own machine | Nous Research, released February 2026 | MIT |
-| <a href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener noreferrer" title="OpenClaw on GitHub">OpenClaw</a> | Personal agent | You, self-hosted | Peter Steinberger and community | MIT |
-| <a href="https://about.fb.com/news/2026/09/introducing-muse-personal/" target="_blank" rel="noopener noreferrer" title="Meta announces Muse personal AI agent">Muse</a> | Personal agent | Meta, in a cloud VM | Meta, announced September 8, 2026 | Hosted product |
+| Poppy | A protocol, meaning a shared set of rules | The company publishes it, agents read it | Authors not named on the site | Apache 2.0 (spec and docs) |
+| <a href="https://hermes-agent.nousresearch.com/" target="_blank" rel="noopener noreferrer" title="Hermes Agent by Nous Research">Hermes Agent</a> | A personal agent you install | You, on your own machine | Nous Research, released February 2026 | MIT |
+| <a href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener noreferrer" title="OpenClaw on GitHub">OpenClaw</a> | A personal agent you install | You, self-hosted | Peter Steinberger and community | MIT |
+| <a href="https://about.fb.com/news/2026/09/introducing-muse-personal/" target="_blank" rel="noopener noreferrer" title="Meta announces Muse personal AI agent">Muse</a> | A personal agent you sign up for | Meta, in the cloud | Meta, announced September 8, 2026 | Hosted product |
 
-**Hermes Agent** is built around a learning loop. It writes skills from its own experience, improves them with use, and has built-in cron scheduling that delivers results to chat apps such as Telegram, Discord, Slack and WhatsApp. It works with many model providers.
+**Hermes Agent** learns as it goes. It writes reusable skills from its own experience and improves them with use. It can also run scheduled jobs and report back through chat apps such as Telegram, Discord, Slack and WhatsApp, and it works with many AI model providers.
 
-**OpenClaw** runs a local Gateway that routes messages from the chat apps you already use to an agent with tools and memory. It needs Node 22 or newer. The project used to be called Clawdbot and then Moltbot. Its README is blunt about the trade-off: by default tools run on the host, so the agent has full access when it's just you.
+**OpenClaw** runs on your own computer or server, and you talk to it from the chat apps you already use. It used to be called Clawdbot and then Moltbot. Its README is blunt about the trade-off: by default the agent runs tools directly on your machine, so it has full access when it's just you.
 
-**Muse** is the consumer version. It runs in a dedicated cloud machine Meta calls the Muse Secure VM, and a separate agent named Sentinel must approve anything Muse sends to the internet. Purchases go through Link by Stripe, which creates one-time cards so websites never see your real payment details. Sensitive actions like sending email or buying something ask you first. It started rolling out in the US on September 8, 2026.
+**Muse** is the consumer version. It runs in a dedicated cloud machine that Meta calls the Muse Secure VM, and a second agent named Sentinel has to approve anything Muse sends to the internet. Purchases go through Link by Stripe, which creates one-time cards so websites never see your real payment details. Muse asks you first before sensitive actions like sending an email or buying something. It started rolling out in the US on September 8, 2026.
 
-Notice what the three have in common. When they reach a company today, they do it the old way: drive a browser, fill in a form, or sign in as you. That's the all-or-nothing problem again, seen from the agent's side. Hermes and OpenClaw with broad host access make the tension sharpest, and the Muse reviews I found ask for finer-grained permissions too.
+Here is what the three agents share. When they reach a company today, they do it the clumsy way: click through the website like you would, or log in as you. That's the all-or-nothing problem again, seen from the agent's side. Poppy is the proposed fix on the company's side, so agents and companies can agree on something smaller than "everything".
 
-### Is Muse's protocol the same thing?
+### Is Muse's protocol the same as Poppy?
 
-Probably related, but I couldn't confirm it. Meta says it's working with Sierra and partners in retail, payments and customer experience on an open protocol for authentication, consumer control and business visibility into how personal agents deal with websites, APIs and company agents. Poppy's scope matches that description closely, and Meta is on the partner list. But neither Meta's post nor the press coverage I read names Poppy, and Poppy's pages don't name Meta as author. I'd treat them as likely connected and unproven.
+Probably related, but I couldn't confirm it. Meta says it's working with Sierra and partners in retail, payments and customer experience on an open protocol for how personal agents deal with websites, APIs and company agents. Poppy covers the same ground, and Meta is on its partner list. But neither Meta's post nor the press coverage I read names Poppy, and Poppy's pages don't name Meta as an author. I'd treat them as likely connected and unproven.
 
 ## What to watch before you build on it
 
@@ -89,8 +94,6 @@ Probably related, but I couldn't confirm it. Meta says it's working with Sierra 
 If you run a product with an API, reading the spec costs you an afternoon and tells you which of your endpoints you'd put on which rung of that ladder. If you build agents, watch how the sign-in flow handles the "approve exact terms" step, since that's where most of the user trust gets decided. For everyone else, this is one to bookmark and revisit when the first real company publishes a `poppy.json`.
 
 If this topic interests you, I also wrote about <a href="https://maikotrindade.com/ai-agents/engineering/2026/11/20/verification-phase-coding-agents.html" target="_blank" rel="noopener">why testing matters more when agents write the code</a>. Poppy raises a similar question one level up: who verifies what an agent is allowed to do?
-
-I'll update this post when 1.1 lands or when someone confirms who is behind it.
 
 ## Sources
 
