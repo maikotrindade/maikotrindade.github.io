@@ -6,8 +6,8 @@ date: 2026-12-09
 published: true
 categories: [ai-agents, protocols]
 tags: [Personal Agent Protocol, Poppy, AI Agents, OAuth, Hermes Agent, OpenClaw, Meta Muse, MCP]
-description: "Poppy is an open protocol for how personal AI agents access company accounts. How it works, a hotel example, and where Hermes, OpenClaw and Muse fit."
-keywords: "Personal Agent Protocol, Poppy protocol, personal AI agent, Hermes Agent vs OpenClaw vs Muse, agent authentication, Meta Muse, poppy.json"
+description: "The Personal Agent Protocol (Poppy) explained: how AI agents get limited access to company accounts, and how it differs from Hermes, OpenClaw and Muse."
+keywords: "Personal Agent Protocol, Poppy protocol, Poppy Sierra Meta, personal AI agent, Hermes Agent vs OpenClaw vs Muse, agent authentication, poppy.json"
 image: /public/img/personal-agent-protocol-poppy.png
 ---
 
@@ -21,7 +21,9 @@ The <a href="https://personalagentprotocol.org/" target="_blank" rel="noopener n
 
 The spec covers discovery, identity and account access. It also defines three ways to interact: APIs, browsing the website, and talking to the company's own agent. The authors say the problem today is "all or nothing". A company can block agents and spend effort detecting them, or it can let an agent log in as the user and accept that the agent can do anything the user can. Poppy lets the company pick something in between.
 
-I should be upfront about two things. I've read the introduction and the first part of the 1.0 spec, and I haven't built anything against it. And the pages I read don't name an author or a sponsoring company. They list design partners (Cloudflare, Shopify, OpenAI, Stripe, Visa, Okta, Meta and others), but those are partners who agreed to be listed, not confirmed authors.
+Sierra announced Poppy with Meta on October 6, 2026. The posts are by Sierra's Bret Taylor and Clay Bavor, and the first design partners included Shopify, Stripe and Walmart. Sierra says more than 100 companies are design partners now, and that Muse, Meta's agent, already looks for Poppy first on every site it visits.
+
+One caveat: I've read the introduction and the first part of the 1.0 spec, and I haven't built anything against it.
 
 ## How Poppy works
 
@@ -61,11 +63,11 @@ The discovery file declares `"protocol_version": "1.0"`. The hotel domain and en
 
 People mix these four up, and it's easy to see why. They all show up in the same "personal AI agent" conversation, and the pitches sound alike. But they're different kinds of thing. Hermes Agent, OpenClaw and Muse are agents: apps that do tasks for you. Poppy isn't an agent. It's the rulebook that tells an agent how to deal with a company.
 
-An agent is the assistant you send to the hotel. Poppy is the hotel's front-desk policy for assistants. You can use any of the three agents today without Poppy. Poppy starts to matter when companies publish a `poppy.json` for those agents to read.
+An agent is the assistant you send to the hotel. Poppy is the hotel's front-desk policy for assistants. You can use Hermes Agent or OpenClaw without Poppy, and Poppy only helps an agent when the company has published a `poppy.json` to read. Muse is the exception: Sierra says it already checks for Poppy first.
 
 | Project | What it is | Who runs it | Maker | License |
 | --- | --- | --- | --- | --- |
-| Poppy | A protocol, meaning a shared set of rules | The company publishes it, agents read it | Authors not named on the site | Apache 2.0 (spec and docs) |
+| Poppy | A protocol, meaning a shared set of rules | The company publishes it, agents read it | Sierra, with Meta | Apache 2.0 (spec and docs) |
 | <a href="https://hermes-agent.nousresearch.com/" target="_blank" rel="noopener noreferrer" title="Hermes Agent by Nous Research">Hermes Agent</a> | A personal agent you install | You, on your own machine | Nous Research, released February 2026 | MIT |
 | <a href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener noreferrer" title="OpenClaw on GitHub">OpenClaw</a> | A personal agent you install | You, self-hosted | Peter Steinberger and community | MIT |
 | <a href="https://about.fb.com/news/2026/09/introducing-muse-personal/" target="_blank" rel="noopener noreferrer" title="Meta announces Muse personal AI agent">Muse</a> | A personal agent you sign up for | Meta, in the cloud | Meta, announced September 8, 2026 | Hosted product |
@@ -76,18 +78,18 @@ An agent is the assistant you send to the hotel. Poppy is the hotel's front-desk
 
 **Muse** is the consumer version. It runs in a dedicated cloud machine that Meta calls the Muse Secure VM, and a second agent named Sentinel has to approve anything Muse sends to the internet. Purchases go through Link by Stripe, which creates one-time cards so websites never see your real payment details. Muse asks you first before sensitive actions like sending an email or buying something. It started rolling out in the US on September 8, 2026.
 
-Here is what the three agents share. When they reach a company today, they do it the clumsy way: click through the website like you would, or log in as you. That's the all-or-nothing problem again, seen from the agent's side. Poppy is the proposed fix on the company's side, so agents and companies can agree on something smaller than "everything".
+Here is what Hermes Agent and OpenClaw have in common. When they reach a company today, they do it the clumsy way: click through the website like you would, or log in as you. I haven't seen either project announce Poppy support. That's the all-or-nothing problem again, seen from the agent's side, and Poppy is the proposed fix on the company's side.
 
-### Is Muse's protocol the same as Poppy?
+### Does Muse use Poppy?
 
-Probably related, but I couldn't confirm it. Meta says it's working with Sierra and partners in retail, payments and customer experience on an open protocol for how personal agents deal with websites, APIs and company agents. Poppy covers the same ground, and Meta is on its partner list. But neither Meta's post nor the press coverage I read names Poppy, and Poppy's pages don't name Meta as an author. I'd treat them as likely connected and unproven.
+Yes. Meta is co-developing the standard with Sierra, and Sierra's 1.0 announcement says Muse automatically looks for Poppy first on every site it visits. So Muse is the first big agent on the user's side of the door, and companies that publish a `poppy.json` are the other side.
 
 ## What to watch before you build on it
 
-- **Status is mixed.** The site says version 1.0 is published, and the changelog dates it November 14, 2026. The GitHub README still calls it a draft specification. Draft 1.1 is already in progress.
+- **Status is mixed.** The site says version 1.0 is published, and Sierra announced it on November 13, 2026, with the spec frozen the next day. The GitHub README still calls it a draft specification. Draft 1.1 is already in progress.
 - **Some pieces are temporary.** Mediated Sign-In is a transitional extension, and its retirement is planned for March 17, 2027.
 - **Open questions are real.** The <a href="https://github.com/personal-agent-protocol/personal-agent-protocol" target="_blank" rel="noopener noreferrer" title="Personal Agent Protocol GitHub repository">GitHub repository</a> had 63 open issues and 205 stars as of December 9, 2026.
-- **Adoption is a promise.** Being on a design partner list doesn't mean a company ships it.
+- **A partner list isn't a rollout.** Sierra names more than 100 design partners and says Shopify has enabled Poppy for every merchant. Most of the rest are still working through implementations.
 
 ## Should you care now?
 
@@ -95,10 +97,31 @@ If you run a product with an API, reading the spec costs you an afternoon and te
 
 If this topic interests you, I also wrote about <a href="https://maikotrindade.com/ai-agents/engineering/2026/11/20/verification-phase-coding-agents.html" target="_blank" rel="noopener">why testing matters more when agents write the code</a>. Poppy raises a similar question one level up: who verifies what an agent is allowed to do?
 
+## Frequently asked questions
+
+### Who created the Personal Agent Protocol?
+
+Sierra announced it with Meta on October 6, 2026. Sierra's Bret Taylor and Clay Bavor wrote the announcement posts. The draft came out on October 9, and version 1.0 on November 13.
+
+### Is Poppy an AI agent?
+
+No. Poppy is a protocol, a shared set of rules. Agents like Hermes Agent, OpenClaw and Muse follow rules like these when they deal with a company.
+
+### Does Poppy replace MCP?
+
+No. A company can list its APIs in `poppy.json` as OpenAPI or MCP. Poppy covers the parts around them: discovery, sign-in and approval of exact terms.
+
+### Do I need Poppy to use Hermes Agent or OpenClaw?
+
+No. Both work without it. Poppy only helps when the company you're dealing with has published a `poppy.json`.
+
+### Is Poppy free to use?
+
+The spec and docs are under the Apache 2.0 license. The names "Personal Agent Protocol" and "Poppy", the logo and the site design aren't covered by it.
+
 ## Sources
 
-Checked December 9, 2026.
-
 - <a href="https://personalagentprotocol.org/docs/introduction" target="_blank" rel="noopener noreferrer" title="Personal Agent Protocol introduction">Poppy introduction</a>, <a href="https://personalagentprotocol.org/docs/1.0/spec" target="_blank" rel="noopener noreferrer" title="Personal Agent Protocol 1.0 spec">1.0 spec</a> and <a href="https://personalagentprotocol.org/docs/changelog" target="_blank" rel="noopener noreferrer" title="Personal Agent Protocol changelog">changelog</a>
-- <a href="https://about.fb.com/news/2026/09/introducing-muse-personal/" target="_blank" rel="noopener noreferrer" title="Meta Muse announcement">Meta's Muse announcement</a> and <a href="https://www.socialsamosa.com/news-2/muse-protocol-for-personal-ai-agents-interact-with-businesses-12636675" target="_blank" rel="noopener noreferrer" title="Social Samosa on Muse protocol for business agents">Social Samosa on the Meta and Sierra protocol</a>
+- <a href="https://sierra.ai/blog/poppy" target="_blank" rel="noopener noreferrer" title="Sierra: sharing a draft of the Personal Agent Protocol">Sierra's draft announcement</a> and <a href="https://sierra.ai/blog/releasing-poppy" target="_blank" rel="noopener noreferrer" title="Sierra: releasing Poppy 1.0">1.0 announcement</a>
+- <a href="https://about.fb.com/news/2026/09/introducing-muse-personal/" target="_blank" rel="noopener noreferrer" title="Meta Muse announcement">Meta's Muse announcement</a>
 - <a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener noreferrer" title="Hermes Agent repository">Hermes Agent README</a> and <a href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener noreferrer" title="OpenClaw repository">OpenClaw README</a>
