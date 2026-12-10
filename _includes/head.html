@@ -24,6 +24,11 @@
         }
       })();
     </script>
+    <!-- Paint the page background before any stylesheet loads, so navigation never flashes white -->
+    <style>
+      html { background-color: #0a0a0a; color-scheme: dark; }
+      html:not([data-theme="dark"]) { background-color: #ffffff; color-scheme: light; }
+    </style>
 
     {% unless page.layout == "page_no_ads" %}<meta name="google-adsense-account" content="ca-pub-4415452186185932">{% endunless %}
 
