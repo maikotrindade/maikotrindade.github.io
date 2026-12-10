@@ -28,6 +28,8 @@ suspend fun loadProfile(id: String): Profile {
 
 Compare that with callbacks: no nesting, and you can use `try`/`catch`, loops and `return` the way you normally would. If you know `async`/`await` from JavaScript or C#, a call to a suspend function is like an implicit `await`.
 
+For a worked network example, I use a suspend function to <a href="https://maikotrindade.com/2023/08/02/integrate-android-app-with-erc20-token.html" target="_blank" rel="noopener" title="Integrate an Android app with an ERC-20 token in Kotlin">read an ERC-20 token balance on Android</a> over JSON-RPC.
+
 You can only call a suspend function from another suspend function or from a coroutine. That restriction is the point: it forces every piece of async work to belong to some coroutine, which belongs to some scope.
 
 ## Scopes: who owns the work
