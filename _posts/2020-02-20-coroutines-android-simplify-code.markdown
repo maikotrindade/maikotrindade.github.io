@@ -6,6 +6,7 @@ last_modified_at: 2026-11-17
 tags: [Kotlin, Coroutines, Android, StructuredConcurrency, Flow]
 description: "Kotlin coroutines on Android: suspend functions, scopes, dispatchers, structured concurrency, cancellation, exceptions and testing with runTest."
 redirect_from:
+  - /2029/02/20/coroutines-android-simplify-code.html
   - /2019/12/05/coroutines-basics.html
 ---
 

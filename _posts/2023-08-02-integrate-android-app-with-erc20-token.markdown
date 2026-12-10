@@ -5,6 +5,9 @@ layout: post
 last_modified_at: 2026-11-17
 tags: [Android, Kotlin, ERC20, Ethereum, JSONRPC, Web3, Coroutines]
 description: "Read ERC-20 token balances in an Android app with Kotlin: JSON-RPC eth_call, ABI encoding, decimals, RPC keys and why writes belong in a wallet."
+redirect_from:
+  - /2023/07/02/integrate-android-app-with-erc20-token.html
+  - /2023/10/02/integrate-android-app-with-erc20-token.html
 ---
 
 An Android app can read data from an ERC-20 token, like a user's balance, without any blockchain SDK: it sends a JSON-RPC `eth_call` to an Ethereum node and decodes the result. Sending tokens is a different problem, because it needs a signed transaction and a private key that your app shouldn't hold. This guide shows how to read a balance in Kotlin, how the ABI encoding works under the hood, and how to handle writes safely.
