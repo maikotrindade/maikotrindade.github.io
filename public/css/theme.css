@@ -50,6 +50,8 @@
 
 html {
   color-scheme: light;
+  background-color: var(--bg);
+  scrollbar-gutter: stable;
   font-family: var(--font-sans);
   font-feature-settings: "ss01", "cv11";
   -webkit-font-smoothing: antialiased;
@@ -59,6 +61,16 @@ html {
 }
 html[data-theme="dark"] {
   color-scheme: dark;
+}
+
+/* Short crossfade between pages (Chromium, Safari); other browsers just navigate */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 160ms;
+  animation-timing-function: var(--ease-out);
 }
 
 body {
@@ -1062,5 +1074,8 @@ a.pagination-item:hover { color: var(--fg-strong); background-color: var(--bg-mu
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  @view-transition {
+    navigation: none;
   }
 }
