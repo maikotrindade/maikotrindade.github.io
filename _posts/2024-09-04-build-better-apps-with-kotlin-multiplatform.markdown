@@ -104,7 +104,7 @@ That interop layer is where iOS developers on the team will form their opinion o
 
 ## Sharing UI with Compose Multiplatform
 
-With **Compose Multiplatform**, the same Compose code you write for Android can render on iOS, desktop and web. If your team already writes Jetpack Compose, the learning curve is small.
+With **Compose Multiplatform**, the same Compose code you write for Android can render on iOS, desktop and web. If your team already writes Jetpack Compose, the learning curve is small. If your screens are still XML, you'll need to <a href="https://maikotrindade.com/2023/02/12/migration-from-jetpack-compose.html" target="_blank" rel="noopener" title="Migrating from XML views to Jetpack Compose">migrate them to Jetpack Compose</a> before you can share them.
 
 You don't have to choose all or nothing. A common path is to share logic first, keep native UIs, and then share individual screens where the design is the same on both platforms. Compose screens can be embedded in a SwiftUI app and SwiftUI views in a Compose screen.
 

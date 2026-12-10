@@ -27,6 +27,8 @@ We used a Soulbound token as a reference to a user’s non-transferable experien
 
 After that, the [NomadBadge] attributes rewards points to the user token and also transfers ERC20 tokens (NomadRewardToken - NRT) to the user's wallet. The ERC20 tokens can be transferred at any time by the user. By the end of the process, [NomadBadge] changes the flight status to REWARDED.
 
+To show a balance like that inside your own app, see my guide to <a href="https://maikotrindade.com/2023/08/02/integrate-android-app-with-erc20-token.html" target="_blank" rel="noopener" title="Integrate an Android app with an ERC-20 token in Kotlin">reading an ERC-20 token balance from Android</a>.
+
 ## Built With
 - alchemyapi
 - chainlink
