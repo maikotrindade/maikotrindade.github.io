@@ -7,6 +7,7 @@ last_modified_at: 2026-11-17
 tags: [Accessibility, JetpackCompose, Android, TalkBack, a11y, Testing]
 description: "Android accessibility with Jetpack Compose: TalkBack, Switch Access, semantics, content descriptions, touch targets, contrast and automated a11y tests."
 redirect_from:
+  - /2022/02/15/improving-accessibility-jetpack-compose-app.html
   - /2024/09/11/improving-accessibility-android-app.html
 ---
 

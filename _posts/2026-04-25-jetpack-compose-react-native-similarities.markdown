@@ -1,5 +1,7 @@
 ---
 redirect_from:
+  - /2023/01/22/comparting-jetpack-compose-reactive-js.html
+  - /2023/03/22/comparting-jetpack-compose-reactive-js.html
   - /2023/03/22/comparing-jetpack-compose-reactive-js.html
 layout: post
 title: "Jetpack Compose and React Native: More Similar Than You Think"

@@ -8,6 +8,9 @@ tags: [Koog, Kotlin, AI, Android, Agentic, Testing, Compose]
 description: "How to build an autonomous Android testing agent with Koog and Kotlin, replacing repetitive manual test scripts with LLM-driven end-to-end tests."
 last_modified_at: 2026-11-17
 redirect_from:
+  - /android/ai/testing/2025/05/20/koog-build-ai-agents-with-kotlin.html
+  - /android/ai/testing/2025/06/17/koog-build-ai-agents-with-kotlin.html
+  - /2025/06/18/koog-ultimate-kotlin-framework-ai-agents.html
   - /2025/06/18/koog-ai-framework-agents.html
 ---
 
