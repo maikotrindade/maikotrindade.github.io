@@ -74,6 +74,8 @@ For distribution: host the folder on GitHub, upload it to Claude.ai via **Settin
 
 Skills are published as an open standard — portable across tools and platforms by design. Explore Anthropic's [public skills repository][anthropic-skills-repo] for production-ready examples across document creation, workflow automation, and partner integrations from Asana, Figma, Sentry, Zapier, and more. The [complete guide][anthropic-skills-guide] and the [introductory course][anthropic-skills-course] are the best starting points to go deeper.
 
+For a set built around one stack, see <a href="https://maikotrindade.com/ai/agents/claude/react-native/2026/05/12/awesome-react-native-skills.html" target="_blank" rel="noopener" title="Awesome React Native Skills: Claude Skills for Modern Mobile Dev">Awesome React Native Skills</a>, a collection of Claude Skills for React Native core, Expo, performance and testing.
+
 [anthropic-skills-course]: https://anthropic.skilljar.com/introduction-to-agent-skills/434525
 [anthropic-skills-guide]: https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf
 [anthropic-skills-repo]: https://github.com/anthropics/skills

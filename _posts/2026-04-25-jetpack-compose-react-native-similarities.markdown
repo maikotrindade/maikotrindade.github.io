@@ -151,7 +151,7 @@ The similarities above are real, but a few structural differences matter:
 
 The shift from Jetpack Compose to React Native is not a paradigm shift — it is a syntax shift with a different language underneath. Composables, state, props, effects, and the navigation stack all have direct counterparts. If you already think declaratively about UI, you're most of the way there.
 
-If your Android app still uses XML layouts, start by <a href="https://maikotrindade.com/2023/02/12/migration-from-jetpack-compose.html" target="_blank" rel="noopener" title="Migrating from XML views to Jetpack Compose">migrating its XML views to Jetpack Compose</a>.
+If your Android app still uses XML layouts, start by <a href="https://maikotrindade.com/2023/02/12/migration-from-jetpack-compose.html" target="_blank" rel="noopener" title="Migrating from XML views to Jetpack Compose">migrating its XML views to Jetpack Compose</a>. If you want to keep Kotlin and share code with iOS, <a href="https://maikotrindade.com/2024/09/04/build-better-apps-with-kotlin-multiplatform.html" target="_blank" rel="noopener" title="Kotlin Multiplatform for Android and iOS: A Practical Introduction">Kotlin Multiplatform</a> is the other route.
 
 [amazon-blog]: https://developer.amazon.com/apps-and-games/blogs/2025/04/react-native-for-android-developers
 [medium-comparison]: https://medium.com/@aubreyhaskett/2025-cross-platform-mobile-development-frameworks-technical-comparison-selection-guide-e1a4167d2bd4

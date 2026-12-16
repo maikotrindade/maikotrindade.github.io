@@ -56,6 +56,8 @@ Memory enables agents to store: Past behavior, Intermediate results and Long-ter
 
 The agents interact with the world through tools such as: APIs, Databases, File systems or Browsers.
 
+Letting an agent into a company account is harder than handing it an API key. The <a href="https://maikotrindade.com/ai-agents/protocols/2026/12/09/personal-agent-protocol-poppy-vs-hermes-openclaw-muse.html" target="_blank" rel="noopener" title="Personal Agent Protocol (Poppy): How AI Agents Should Log In to Companies">Personal Agent Protocol (Poppy)</a> proposes limited access levels that a company can offer to your agent instead of a full sign-in.
+
 **Feedback & Iteration**
 
 The agents assess the outcome of their actions and make decisions on whether to continue, retry, or modify their strategy. This process is what gives the agents autonomy. In agentic systems, decision-making is entrusted to the AI itself and not hard-coded by programmers.
@@ -91,3 +93,5 @@ The environment for developing AI agents is an ever-changing one. Some of the mo
 **[OpenAI Agent Builder / AgentKit](https://platform.openai.com/)** – Tools for building structured, tool-driven agents with safety guardrails.
 
 **[Koog.ai](https://www.koog.ai/)** – A Kotlin‑centric framework for developing AI agents, emphasizing strong typing, modular prompt executors, and a clean separation of reasoning, tools, and orchestration. Especially suited for backend and Android‑adjacent spaces.
+
+For two agents running in Android projects, see my <a href="https://maikotrindade.com/ai/kotlin/android/development/agents/2025/08/19/building-agentic-ai-mobile-tester-koog-kotlin.html" target="_blank" rel="noopener" title="Building an Agentic AI Mobile Tester with Koog and Kotlin">mobile testing agent built with Koog</a> and <a href="https://maikotrindade.com/artificial-intelligence/2026/01/18/introducing-capitol-trades-tracker.html" target="_blank" rel="noopener" title="Capitol Trades Tracker: AI-Powered Investment Intelligence">Capitol Trades Tracker</a>, an app that uses several LLMs to analyze public congressional stock trades.
