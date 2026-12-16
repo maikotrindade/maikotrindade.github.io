@@ -15,9 +15,9 @@ layout: nil
 <lastmod>{{ node.last_modified_at | date_to_xmlschema }}</lastmod>{% endif %}
 </url>
 {% endif %}{% endunless %}{% endfor %}
-{% for file in site.static_files %}{% if file.extname == '.html' %}
+{% for file in site.static_files %}{% if file.extname == '.html' %}{% unless file.path contains '/capitol-trades-tracker/en/' or file.path contains '/capitol-trades-tracker/fr/' %}
 <url>
 <loc>{{ site.url }}{{ file.path | replace: '/index.html', '/' }}</loc>
 </url>
-{% endif %}{% endfor %}
+{% endunless %}{% endif %}{% endfor %}
 </urlset>
