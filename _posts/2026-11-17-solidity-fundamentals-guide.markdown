@@ -21,7 +21,7 @@ redirect_from:
 
 Solidity is the main language for writing smart contracts on Ethereum and other EVM chains. This guide covers the fundamentals you need for Solidity 0.8.x: how a contract is laid out, value and reference types, data locations, mappings, events and errors, how gas is charged, the difference between a call and a transaction, the global variables you'll reach for, and how inheritance works. Every example compiles with the 0.8 compiler.
 
-Between 2017 and 2020 I wrote nine short posts on these topics. A lot changed since then: `now` and `msg.gas` are gone, arithmetic overflow reverts by default, Ethereum moved to proof of stake, and fees work differently after EIP-1559. So I merged them into this one guide and brought everything up to date. The old URLs redirect here.
+Between 2017 and 2020 I wrote nine short posts on these topics. A lot changed since then: `now` and `msg.gas` are gone, arithmetic overflow reverts by default, Ethereum moved to <a href="https://maikotrindade.com/2022/03/12/consensus-types.html" target="_blank" rel="noopener" title="Blockchain Consensus Mechanisms Explained: PoW, PoS, BFT and More">proof of stake</a>, and fees work differently after EIP-1559. So I merged them into this one guide and brought everything up to date. The old URLs redirect here.
 
 ## How the EVM runs your code
 

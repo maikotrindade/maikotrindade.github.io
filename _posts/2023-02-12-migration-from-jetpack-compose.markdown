@@ -80,6 +80,8 @@ fun LegacyChart(points: List<Float>, modifier: Modifier = Modifier) {
 
 `factory` runs once to create the View, and `update` runs whenever the state it reads changes. Keep the View's state flowing from Compose into the View through `update`, not the other way round. If you already have an XML layout, `AndroidViewBinding` lets you inflate it with view binding inside Compose.
 
+Before you wrap a custom View that only draws a visual effect, check whether Compose can draw it directly. On Android 13 and later, Compose runs <a href="https://maikotrindade.com/android/graphics/2025/11/28/introduction-to-android-shading-language.html" target="_blank" rel="noopener" title="AGSL: A Quick Introduction to Android Graphics Shading Language">AGSL shaders</a> through `RuntimeShader` and `ShaderBrush`, so a gradient or distortion effect may not need a View at all.
+
 ## Things that will bite you
 
 ### Two themes during the transition

@@ -103,7 +103,7 @@ No need to maintain test scripts—just provide the goal.
 ### Why Kotlin + Koog?
 Kotlin gave me the flexibility to build a clean API with Ktor and manage complex agent logic easily. Koog.ai, with its **Model Context Protocol (MCP)** integration and agentic design, allowed me to connect the LLM with Android tooling like ADB seamlessly.  
 
-This mix of **Kotlin, LLMs, and Android dev tools** opens a new way of thinking about mobile testing: instead of scripting, you describe intentions.
+This mix of **Kotlin, LLMs, and Android dev tools** opens a new way of thinking about mobile testing: instead of scripting, you describe intentions. Android Studio has a similar idea built in: <a href="https://maikotrindade.com/android/ai/testing/2025/05/20/exploring-android-studio-gemini-journeys-ai-testing.html" target="_blank" rel="noopener" title="Exploring Android Studio's Gemini Journeys">Gemini Journeys</a> generates end-to-end tests from natural-language prompts.
 
 ---
 

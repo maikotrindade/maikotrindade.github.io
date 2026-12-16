@@ -94,7 +94,7 @@ The model gets to be clever about the task. The loop stays boring and predictabl
 
 1. **Cap iterations, tool calls, and wall clock time explicitly.** Don't trust the model to know when it's done.
 2. **Detect repeated actions.** A loop that calls the same tool with the same arguments twice in a row is stuck, not thorough.
-3. **Push deterministic steps out of the model and into code.** Reserve the LLM call for the points that actually require judgment.
+3. **Push deterministic steps out of the model and into code.** Reserve the LLM call for the points that actually require judgment. When a step only needs a decision, like routing or triage, a typed decision model such as <a href="https://maikotrindade.com/ai-agents/llm/2026/10/15/jev-typesafe-decision-model-guide.html" target="_blank" rel="noopener" title="Jev: A Decision Model for the Boring, Important Parts of Your Pipeline">Jev</a> costs less than a general LLM call.
 4. **Compact context instead of truncating it.** Summarize what happened, don't just chop off the beginning.
 5. **Match the wake-up interval to what you're actually waiting for.** External clock, fixed interval. Your own work, self-paced.
 6. **Push failure handling into the loop, not the prompt.** Classify errors, decide programmatically, escalate what you can't classify.
